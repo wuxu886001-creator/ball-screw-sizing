@@ -16,3 +16,9 @@ python3 -m unittest -v
 不计算寿命、屈曲、静载安全系数或电机峰值扭矩，不代替工程确认。稳态扭矩不含惯量、加速及预压。实际允许转速须结合临界转速、DN 和具体型号限制核对。参考：[THK 允许转速](https://www.thk.com/eu/en/products/ball_screw/selection/0007/)。
 
 本项目仅包含自编代码和教学数据，不含公司或客户资料。代码按 [MIT 许可证](LICENSE) 发布。
+
+## 示例与反馈
+
+- [分步手算、预期输出与复跑测试](EXAMPLES.md)
+- [如何提交可复现的反馈](CONTRIBUTING.md)
+- [维护记录](MAINTENANCE.md)
