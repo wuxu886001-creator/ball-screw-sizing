@@ -17,8 +17,10 @@ python3 -m unittest -v
 
 本项目仅包含自编代码和教学数据，不含公司或客户资料。代码按 [MIT 许可证](LICENSE) 发布。
 
-## 示例与反馈
+## 指南、示例与反馈
 
+- [从工况到初筛：参数、排查和结果判断](GUIDE.md)
+- [初筛复核记录模板](REVIEW_TEMPLATE.md)
 - [分步手算、预期输出与复跑测试](EXAMPLES.md)
 - [如何提交可复现的反馈](CONTRIBUTING.md)
 - [维护记录](MAINTENANCE.md)
