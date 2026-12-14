@@ -17,17 +17,48 @@ def sizing(speed_mm_s, lead_mm_rev, force_n, efficiency, max_rpm=None):
         raise ValueError("Result is outside the numeric range.")
     return speed_rpm, torque_nm, None if max_rpm is None else speed_rpm <= max_rpm
 
+CHECK_RESULTS = {
+    None: "not checked",
+    True: "within supplied limit",
+    False: "over supplied limit",
+}
 
-if __name__ == "__main__":
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("speed", "lead", "force", "efficiency"):
-        parser.add_argument("--" + flag, type=float, required=True)
-    parser.add_argument("--max-rpm", type=float, help="Verified speed limit from the exact model's catalog.")
-    args = parser.parse_args()
+    for flag, unit in (
+        ("speed", "linear speed in mm/s"),
+        ("lead", "lead in mm/rev"),
+        ("force", "axial load in N"),
+        ("efficiency", "unitless efficiency in (0, 1]"),
+    ):
+        parser.add_argument("--" + flag, type=float, required=True, help=unit)
+    parser.add_argument("--max-rpm", type=float, help="Verified speed limit for the first candidate.")
+    parser.add_argument("--compare-lead", type=float, help="Second candidate lead in mm/rev.")
+    parser.add_argument("--compare-max-rpm", type=float, help="Verified speed limit for the second candidate.")
+    args = parser.parse_args(argv)
+    if args.compare_max_rpm is not None and args.compare_lead is None:
+        parser.error("--compare-max-rpm requires --compare-lead.")
     try:
-        rpm, torque, within = sizing(args.speed, args.lead, args.force, args.efficiency, args.max_rpm)
+        first = sizing(args.speed, args.lead, args.force, args.efficiency, args.max_rpm)
+        second = None
+        if args.compare_lead is not None:
+            second = sizing(args.speed, args.compare_lead, args.force, args.efficiency,
+                            args.compare_max_rpm)
     except ValueError as exc:
         parser.error(str(exc))
-    print(f"Speed: {rpm:.2f} rpm")
-    print(f"Steady-load torque: {torque:.3f} N·m")
-    print("Speed check:", {None: "not checked", True: "within supplied limit", False: "over supplied limit"}[within])
+    if second is None:
+        rpm, torque, checked = first
+        print(f"Speed: {rpm:.2f} rpm")
+        print(f"Steady-load torque: {torque:.3f} N·m")
+        print("Speed check:", CHECK_RESULTS[checked])
+        return
+    print("Candidate | Lead (mm/rev) | Speed (rpm) | Steady-load torque (N·m) | Speed check")
+    for name, lead, result in (("A", args.lead, first), ("B", args.compare_lead, second)):
+        rpm, torque, checked = result
+        print(f"{name} | {lead:g} | {rpm:.2f} | {torque:.3f} | {CHECK_RESULTS[checked]}")
+    print("Comparing at the same load and efficiency. A speed check is not a sizing approval.")
+
+
+if __name__ == "__main__":
+    main()
