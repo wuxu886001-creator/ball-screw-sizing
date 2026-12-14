@@ -2,7 +2,9 @@
 
 欢迎报告算错、单位混淆、安装问题，或提交能复算的工况。教学示例和实际使用反馈请分别标注。
 
-在 GitHub Issues 反馈时，请尽量附上：
+可直接打开[试用反馈表](https://github.com/wuxu886001-creator/ball-screw-sizing/issues/new?template=trial-feedback.md)（需要登录 GitHub）。填写前注意：Issue 是公开的。
+
+反馈时，请尽量附上：
 
 - 使用的提交或版本、系统及 Python 版本；
 - 可公开的最小输入（含单位）和运行命令；
