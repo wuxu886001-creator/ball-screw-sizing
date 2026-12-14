@@ -23,4 +23,5 @@ python3 -m unittest -v
 - [初筛复核记录模板](REVIEW_TEMPLATE.md)
 - [分步手算、预期输出与复跑测试](EXAMPLES.md)
 - [如何提交可复现的反馈](CONTRIBUTING.md)
+- [THK 公开算例核对与 6 项测试](VALIDATION.md)
 - [维护记录](MAINTENANCE.md)
